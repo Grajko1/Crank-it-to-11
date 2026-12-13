@@ -100,7 +100,7 @@ MonoBehaviour:
     loop: 0
   - name: Player Jump
     clip: {fileID: 8300000, guid: 42c3ea58f49a680179a99e2effede2a7, type: 3}
-    volume: 1
+    volume: 0.716
     pitch: 1
     loop: 0
   - name: Combo Up

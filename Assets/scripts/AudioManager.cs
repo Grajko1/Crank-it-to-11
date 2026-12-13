@@ -24,13 +24,19 @@ public class AudioManager : MonoBehaviour
         }
 
         DontDestroyOnLoad(gameObject);
+        SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
-    void Update()
+    void OnDestroy()
     {
-        if(SceneManager.GetActiveScene().name == "Main Menu" || SceneManager.GetActiveScene().name == "Credits")
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "MainMenu")
             PlayMusic("Menu Theme");
-        else if(SceneManager.GetActiveScene().name == "Game")
+        else if (scene.name == "Game")
             PlayMusic("Game Theme");
     }
 
@@ -54,7 +60,12 @@ public class AudioManager : MonoBehaviour
             Debug.LogWarning("Nema ti ovog zvuka" + name);
             return;
         }
+
+        if (musicSource.clip == s.clip && musicSource.isPlaying)
+            return;
+
         musicSource.clip = s.clip;
+        musicSource.loop = true;
         musicSource.Play();
     }
 
